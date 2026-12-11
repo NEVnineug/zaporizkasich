@@ -20,7 +20,9 @@ for (const file of files) {
       if (id && !html.includes(`id="${id}"`)) { console.log('MISSING ANCHOR', path.relative(dist, file), u); broken++; }
       ids++; continue;
     }
-    const clean = u.split('#')[0].split('?')[0];
+    const base = process.env.BASE_PATH || '/';
+    let clean = u.split('#')[0].split('?')[0];
+    if (base !== '/' && clean.startsWith(base)) clean = '/' + clean.slice(base.length);
     let target = clean.startsWith('/') ? path.join(dist, clean) : path.resolve(path.dirname(file), clean);
     if (target.endsWith('api/lead.php')) continue;
     if (fs.existsSync(target) && fs.statSync(target).isDirectory()) target = path.join(target, 'index.html');

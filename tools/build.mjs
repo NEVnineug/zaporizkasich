@@ -61,7 +61,8 @@ for (const make of pages) {
   let html = layout({ ...page, v });
   if (page.absoluteRoot) {
     // 404 is served from any URL depth: make root-relative links absolute
-    html = html.replace(/(["\s,])\.\/(?=[a-z])/g, '$1/').replace(/(href|src)="\.\/"/g, '$1="/"');
+    const base = process.env.BASE_PATH || '/';
+    html = html.replace(/(["\s,])\.\/(?=[a-z])/g, '$1' + base).replace(/(href|src)="\.\/"/g, `$1="${base}"`).replace(/href="\/(rooms-2|bronyuvannya)\/"/g, `href="${base}$1/"`).replace(/href="\/"/g, `href="${base}"`);
   }
   const out = isFile ? path.join(dist, page.path) : path.join(dist, page.path, 'index.html');
   fs.mkdirSync(path.dirname(out), { recursive: true });
